@@ -1,5 +1,6 @@
 ## Foveated Rendering Framework
 Team Leader: Scott McElfresh
+
 Team Members: Mallikarjun Edara, Dietrich Kruse, Scott McElfresh
 
 One of the major constraints of XR (a term that encompasses Virtual Reality, Augmented, and Mixed Reality) is the disconnect between the potential for extremely high quality graphics (photorealistic) and the current state of the devices required to render these graphics. In XR, the device must render the same image twice per frame, which becomes increasingly intensive as we explore the realm of photorealistic experiences. While some current gaming PC’s have the capabilities to render these, for XR to reach mass adoption standalone devices such as the Oculus Quest 2 will need to be able to render the same level of graphics without connection to a computer. A technique called Foveated Rendering could be one way of achieving this.
