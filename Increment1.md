@@ -13,6 +13,7 @@ Foveated rendering involves training the model on a dataset of full resolution i
 Kaggle has a dataset titled “Natural Images” which includes nearly 7,000 images of things such as cars, planes, flowers, and more that could be used to train the model. This is just one dataset that the group has found, and luckily image datasets are not very difficult to find.
 
 
+***
 References: 
 
 Goodfellow, Ian; Pouget-Abadie, Jean; Mirza, Mehdi; Xu, Bing; Warde-Farley, David; Ozair, Sherjil; Courville, Aaron; Bengio, Yoshua (2014). Generative Adversarial Networks (PDF). Proceedings of the International Conference on Neural Information Processing Systems (NIPS 2014). pp. 2672–2680.
