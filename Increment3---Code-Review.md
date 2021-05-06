@@ -28,4 +28,7 @@ np.save(os.path.join(savepath, 'catcolor.npy'), np.array(training_data))  # save
 X = np.load('./imgdb/catcolor.npy')
 print(X.shape)
 ```
+In this section we define our image resize (64x64 pixels), the savepath for our numpy dataset (/imgdb), and create a list to append images to.
+Every image in the cat directory is a read in OpenCV, resized to 64 x 64, and gets converted from BGR to RGB (we're using OpenCV to read images but matplotlib.pylot.imshow to display images - the former operates in a BGR color space and the later in an RGB color space). These images are appended to a list and then saved as a numpy array that can be loaded as 'X'. 
+
 
