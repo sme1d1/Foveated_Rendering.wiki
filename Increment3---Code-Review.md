@@ -63,4 +63,62 @@ def sparse(img, dist_scale):
         log_dist[i] = np.exp(-a * linear_dist[i])
 
 ```
-sparse takes in an image and dist_scale value as inputs. Sparse determines the image size and image center (our fovea). Then a radius is determined as the diagonal to the image corner. The radius is used in our cartesian reconstruction after a log polar transform is performed on the image. We determine the linear distribution across the image and the dist scale is a scaling factor for the distribution which gets transformed into an inverse exponential distribution
+The method sparse takes in an image and dist_scale value as inputs. Sparse determines the image size and image center (our fovea). Then a radius is determined as the diagonal to the image corner. The radius is used in our cartesian reconstruction after a log polar transform is performed on the image. We determine the linear distribution across the image and the dist scale is a scaling factor for the distribution which gets transformed into an inverse exponential distribution.
+
+In an ideal application, we would only be rendering the logarithmic distribution of an image and then process the remaining pixels with an algorithm, ideally resulting in rendering speed increase. That is the whole concept in a nutshell. We weren't able to develop this full system so we do an approximation where instead, we record the colors of our original image and fill the inverse log distribution randomly with those colors. Earlier in development, we were replacing those pixels with white, but the reconstruction used those values and generated images were very light. 
+
+
+
+```python
+ # Deepcopy warped image to preserve original
+    warp_sparse = deepcopy(warp)
+
+    columns = W
+    rows = H
+
+   # Loop through num_pixels
+    pix = []
+    for x in range(rows):
+        for y in range(columns):
+            px = img[y, x]
+            tempix = []
+        for x in px:
+            tempix.append(x)
+        pix.append(tempix)
+
+    # create our color set
+    colorset = []
+    for x in pix:
+        if x not in colorset:
+            colorset.append(x)
+
+    # count the pixel value combinations
+
+    pixrange = len(pix)
+
+
+    #print(random.randrange(0,pixrange,1))
+    # Loop through columns of warped image
+    for i in range(columns - 1):
+
+        # Get desired number of pixels to replace based on exponential distribution
+        num_pixels = round(rows - (rows * log_dist[i]))
+
+        # Generate array of random pixel indices with length num_pixels
+        random_pixels = np.round(random.sample(range(rows), k=num_pixels)).astype('int')
+
+
+        # Convert desired pixels to colors from original image
+        for j in range(len(random_pixels) - 1):
+            pixInd = random.randrange(0, pixrange, 1)
+            red = pix[pixInd][0]
+            green = pix[pixInd][1]
+            blue = pix[pixInd][2]
+            rgb = 65536 * red + 256 * green + blue
+            warp_sparse[random_pixels[j], i] = rgb
+
+    # Recover image from sparse warp
+    sparse_recovered = cv2.warpPolar(warp_sparse, size, center, r, flags=256 + 16)
+
+    return sparse_recovered
+```
