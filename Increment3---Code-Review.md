@@ -189,7 +189,7 @@ x_train = x_train.reshape((len(x_train), np.prod(x_train.shape[1:])))
 x_test = x_test.reshape((len(x_test), np.prod(x_test.shape[1:])))
 ```
 
-Finally we define our undercomplete autoencoder. I kept a large output representation (encoding_dim) of 3072 which is a compression factor of 4 for the input images ( 65 * 64 * 3 = 12288 ). Our encoder goes from our initial input dimension to a dense layer of 1024 neurons and then bottlenecks to a layer with 512 neurons. Each hidden layer also includes a batch normalization and uses Leaky Relu activation. Batch normalization greatly improved our image output and also decreased training time (the model stabilizes around 80 epochs) and like in our GAN model, Leaky Relu prevents 'dead-pixels' by not allowing values to ever reach zero. 
+Finally we define our undercomplete autoencoder. I kept a large output representation (encoding_dim) of 3072 which is a compression factor of 4 for the input images ( 65 * 64 * 3 = 12288 ). Our encoder goes from our initial input dimension to a dense layer of 1024 neurons and then bottlenecks to a layer with 512 neurons. Each hidden layer also includes a batch normalization and uses Leaky Relu activation. Batch normalization greatly improved our image color range and contrast output and also decreased training time (the model stabilizes around 80 epochs). Like in our GAN model, Leaky Relu prevents 'dead-pixels' by not allowing values to ever reach zero. 
 
 Output before batch normalization:
 ![before_bn](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/fill_cats.png?raw=true "before_bn")
@@ -199,42 +199,50 @@ After batch normalization:
 
 ```python
 image_size_squared = (64 ** 2) * 3
-'''
-# this is the size of our encoded representations
-encoding_dim = 3072  # -> compression of factor 4
 
-# this is our input placeholder
+# this is the size of our encoded representations
+encoding_dim = 3072 # -> compression of factor 4
+
+# this is our input image placeholder
 input_img = Input(shape=(image_size_squared,))
 
 # Define our encoder 
 
-hidden_layer1 = Dense(1024, activation='relu')(input_img)  # add hidden layer
+hidden_layer1 = Dense(1024)(input_img)  # add hidden layer
 hidden_layer1 = BatchNormalization()(hidden_layer1)
 hidden_layer1 = LeakyReLU()(hidden_layer1)
 
-hidden_layer = Dense(512, activation='relu')(hidden_layer1)  # add hidden layer
+hidden_layer = Dense(512)(hidden_layer1)  # add hidden layer
 hidden_layer = BatchNormalization()(hidden_layer)
 hidden_layer = LeakyReLU()(hidden_layer)
 
-encoded = Dense(encoding_dim, activation='relu')(hidden_layer)
-# "decoded" is the lossy reconstruction of the input
+encoded = Dense(encoding_dim)(hidden_layer)
+encoded = LeakyReLU()(encoded)
+
 decoded = Dense(image_size_squared, activation='sigmoid')(encoded)
 
-# this model maps an input to its reconstruction
+
 autoencoder = Model(input_img, decoded)
 
 # Creating a model for encoder (predictions to display test images)
 encoder = Model(input_img, encoded)
 encoded_input = Input(shape=(encoding_dim,))
+```
+Our decoder is created as a single dense layer which is inputted the last layer of the encoder, which is of our encoding dimension size. Decoder complexity was experimented with (mirroring the architecture to the encoder) but the images generated from the network has less clarity.
 
-# Create a decoder model layer as the last layer from the autoencoder
+![more_complex150](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/more_complex150.png?raw=true "more_complex150")
+
+The simpler model that produced better results was chosen instead of continuing to pursue solutions to improving the more complex one.
+
+```python
+# Input last layer from encoder as input to decoder
 decoder_layer = autoencoder.layers[-1]
 decoder = Model(encoded_input, decoder_layer(encoded_input))
 
 autoencoder.compile(optimizer='adam', loss='binary_crossentropy')
 
 history = autoencoder.fit(x_train, x_train,
-                          epochs=200,
+                          epochs=100,
                           batch_size=2048,
                           shuffle=True,
                           verbose=2,
@@ -244,4 +252,66 @@ history = autoencoder.fit(x_train, x_train,
 autoencoder.save('autoencoder_model.h5')
 encoder.save('encoder_model.h5')
 decoder.save('decoder_model.h5')
+
+from keras.models import load_model
+
+encoder = load_model('encoder_model.h5', compile=False)
+decoder = load_model('decoder_model.h5', compile=False)
+autoencoder = load_model('autoencoder_model.h5', compile=False)
+
+# Create predictions
+
+encoded_imgs = encoder.predict(x_test)
+decoded_imgs = decoder.predict(encoded_imgs)
 ```
+
+The autoencoder was trained and encoder, decoder, and autoencoder models and weights saved. After training, only the datasets and models need loaded to run predictions and generate images. 
+
+```python
+# Plot our images and reconstructions
+n = 20  # How many images to display
+plotrow = 4
+plot1 = plt.figure(figsize=(20, 4))
+
+for i in range(n):
+    # Display original
+    ax = plt.subplot(plotrow, n-10, i + 1)
+    plt.imshow(x_test[i].reshape(rowcol, rowcol, 3))
+    ax.get_xaxis().set_visible(False)
+    ax.get_yaxis().set_visible(False)
+
+    # Display reconstruction
+    ax = plt.subplot(plotrow, n-10, i + 1 + n)
+    plt.imshow(decoded_imgs[i].reshape(rowcol, rowcol, 3))
+    ax.get_xaxis().set_visible(False)
+    ax.get_yaxis().set_visible(False)
+
+    ax = plt.subplot(plotrow, n-10, i + 1)
+    plt.imshow(x_test[i].reshape(rowcol, rowcol, 3))
+    ax.get_xaxis().set_visible(False)
+    ax.get_yaxis().set_visible(False)
+
+    # Display reconstruction
+    ax = plt.subplot(plotrow, n-10, i + 1 + n)
+    plt.imshow(decoded_imgs[i].reshape(rowcol, rowcol, 3))
+    ax.get_xaxis().set_visible(False)
+    ax.get_yaxis().set_visible(False)
+
+plt.show()
+
+'''
+# "Loss Plot"
+plot3 = plt.figure(4)
+plt.plot(history.history['loss'])
+plt.plot(history.history['val_loss'])
+plt.title('model loss')
+plt.ylabel('loss')
+plt.xlabel('epoch')
+plt.legend(['train', 'validation'], loc='upper left')
+plt.show()
+
+'''
+```
+In the end we plot 2 rows of the sparse images and two rows of generated images. To view results on different images with in the dataset, the variable randstate can be changed to change the testing and training sets. 
+
+
