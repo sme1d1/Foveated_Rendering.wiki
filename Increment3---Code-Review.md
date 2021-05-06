@@ -95,7 +95,9 @@ In an ideal application, we would only be rendering the logarithmic distribution
 
     pixrange = len(pix)
 ```
-This section loops through the image and creates a list of the RGB values of each pixel. Next we get the pixels that would have been removed with our log distribution and their indices. Finally those pixels are replaced with the color values recorded in our color array list. To convert the RGB values to an integer, this formula is used:
+This section loops through the image and creates a list of the RGB values of each pixel. Next we get the pixels that would have been removed with our log distribution and their indices. Those pixels are replaced with the color values recorded in our color array list. Finally the image is converted back into a cartesian representation and returned. 
+
+To convert the RGB values to an integer, this formula is used:
 
    rgb = 65536 * red + 256 * green + blue
 
@@ -110,7 +112,6 @@ This section loops through the image and creates a list of the RGB values of eac
         # Generate array of random pixel indices with length num_pixels
         random_pixels = np.round(random.sample(range(rows), k=num_pixels)).astype('int')
 
-
         # Convert desired pixels to colors from original image
         for j in range(len(random_pixels) - 1):
             pixInd = random.randrange(0, pixrange, 1)
@@ -124,4 +125,120 @@ This section loops through the image and creates a list of the RGB values of eac
     sparse_recovered = cv2.warpPolar(warp_sparse, size, center, r, flags=256 + 16)
 
     return sparse_recovered
+```
+Next the program loads our original cat data set and runs the images through sparse. It saves those returned images and creates a new data set of them. This allows us to then load both the original and sparse datasets (commenting out the dataset creation sections). 
+
+```python
+# Load Dataset
+
+filename = './imgdb/catcolor.npy'
+X = np.load(filename)  # load dataset
+
+print(X.shape)
+
+plt.imshow(X[1])
+plt.show()
+a = .6
+#generate sparse images
+savepath = './imgdb'
+sparsecats = []
+Xlen = len(X) - 1
+for i in range(Xlen):
+    pic = sparse(X[i], a)
+    plt.imsave('./images/savesparse_fill/sparse_%i.png'%i, pic)
+
+savepath = './imgdb'
+path_sparse = './images/savesparse_fill'
+sparse_data = []
+# for generating our dataset
+for img in os.listdir(path_sparse):
+    # print(img.title())
+    pic = cv2.imread(os.path.join(path_sparse, img))  # read the images in the path
+    pic = pic[:, :, ::-1]
+    sparse_data.append(pic)  # append dataset
+
+np.save(os.path.join(savepath, 'sparse.npy'), np.array(sparse_data))  # save as .npy
+```
+
+Full and Sparse image datasets are loaded as X and Z then normalized by dividing by 255.0. A training set from the full image set is created and test set from the sparse images. Utilizing the random_state argument in train_test_split ensures that the sets will be consistent in sizes and that our testing images will not be part of our training set. 
+
+```python
+filename = './imgdb/sparse.npy'
+Z = np.load(filename)
+Z = Z.astype('float32') / 255.0
+# print(Z.shape)
+# plt.imshow(Z[1])
+# plt.show()
+
+filename = './imgdb/catcolor.npy'
+X = np.load(filename)
+X = X.astype('float32') / 255.0
+# plt.imshow(X[1])
+# plt.show()
+
+image_shape2 = X.shape[1:]
+# print(image_shape2)
+shapeSize2 = np.prod(X.shape[1:])
+
+randstate = 50  # change for different input images
+
+x_train1, x_test = train_test_split(Z, test_size=0.25, random_state=randstate)
+x_train, x_test1 = train_test_split(X, test_size=0.25, random_state=randstate)
+
+x_train = x_train.reshape((len(x_train), np.prod(x_train.shape[1:])))
+x_test = x_test.reshape((len(x_test), np.prod(x_test.shape[1:])))
+```
+
+Finally we define our undercomplete autoencoder. I kept a large output representation (encoding_dim) of 3072 which is a compression factor of 4 for the input images ( 65 * 64 * 3 = 12288 ). Our encoder goes from our initial input dimension to a dense layer of 1024 neurons and then bottlenecks to a layer with 512 neurons. Each hidden layer also includes a batch normalization and uses Leaky Relu activation. Batch normalization greatly improved our image output and also decreased training time (the model stabilizes around 80 epochs) and like in our GAN model, Leaky Relu prevents 'dead-pixels' by not allowing values to ever reach zero. 
+
+Output before batch normalization:
+![light_reconstruction](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/light.png?raw=true "light_reconstruction")
+
+```python
+image_size_squared = (64 ** 2) * 3
+'''
+# this is the size of our encoded representations
+encoding_dim = 3072  # -> compression of factor 4
+
+# this is our input placeholder
+input_img = Input(shape=(image_size_squared,))
+
+# Define our encoder 
+
+hidden_layer1 = Dense(1024, activation='relu')(input_img)  # add hidden layer
+hidden_layer1 = BatchNormalization()(hidden_layer1)
+hidden_layer1 = LeakyReLU()(hidden_layer1)
+
+hidden_layer = Dense(512, activation='relu')(hidden_layer1)  # add hidden layer
+hidden_layer = BatchNormalization()(hidden_layer)
+hidden_layer = LeakyReLU()(hidden_layer)
+
+encoded = Dense(encoding_dim, activation='relu')(hidden_layer)
+# "decoded" is the lossy reconstruction of the input
+decoded = Dense(image_size_squared, activation='sigmoid')(encoded)
+
+# this model maps an input to its reconstruction
+autoencoder = Model(input_img, decoded)
+
+# Creating a model for encoder (predictions to display test images)
+encoder = Model(input_img, encoded)
+encoded_input = Input(shape=(encoding_dim,))
+
+# Create a decoder model layer as the last layer from the autoencoder
+decoder_layer = autoencoder.layers[-1]
+decoder = Model(encoded_input, decoder_layer(encoded_input))
+
+autoencoder.compile(optimizer='adam', loss='binary_crossentropy')
+
+history = autoencoder.fit(x_train, x_train,
+                          epochs=200,
+                          batch_size=2048,
+                          shuffle=True,
+                          verbose=2,
+                          validation_data=(x_test, x_test))
+
+# saving whole model
+autoencoder.save('autoencoder_model.h5')
+encoder.save('encoder_model.h5')
+decoder.save('decoder_model.h5')
 ```
