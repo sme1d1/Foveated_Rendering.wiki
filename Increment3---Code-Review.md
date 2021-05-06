@@ -192,7 +192,10 @@ x_test = x_test.reshape((len(x_test), np.prod(x_test.shape[1:])))
 Finally we define our undercomplete autoencoder. I kept a large output representation (encoding_dim) of 3072 which is a compression factor of 4 for the input images ( 65 * 64 * 3 = 12288 ). Our encoder goes from our initial input dimension to a dense layer of 1024 neurons and then bottlenecks to a layer with 512 neurons. Each hidden layer also includes a batch normalization and uses Leaky Relu activation. Batch normalization greatly improved our image output and also decreased training time (the model stabilizes around 80 epochs) and like in our GAN model, Leaky Relu prevents 'dead-pixels' by not allowing values to ever reach zero. 
 
 Output before batch normalization:
-![light_reconstruction](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/light.png?raw=true "light_reconstruction")
+![before_bn](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/fill_cats.png?raw=true "before_bn")
+
+After batch normalization:
+![bnorm](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/bnorm.png?raw=true "bnorm")
 
 ```python
 image_size_squared = (64 ** 2) * 3
