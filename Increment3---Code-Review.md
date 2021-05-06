@@ -269,7 +269,15 @@ encoded_imgs = encoder.predict(x_test)
 decoded_imgs = decoder.predict(encoded_imgs)
 ```
 
-The autoencoder was trained and encoder, decoder, and autoencoder models and weights saved. After training, only the datasets and models need loaded to run predictions and generate images. 
+The autoencoder was trained and encoder, decoder, and autoencoder models and weights saved. After training, only the datasets and models need loaded to run predictions and generate images. Originally the model was trained with a batch size of 2048 but after experimentation, ## was chosen for image output.
+
+<p float="left">
+  <[128](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/128.png?raw=true "128") width="100" />
+  <[256](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/256.png?raw=true "256") width="100" />
+  <[512](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/512.png?raw=true "512") width="100" />
+  <[1024](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/1024.png?raw=true "1024") width="100" />
+  <[2048](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/2048.png?raw=true "2048") width="100" />
+</p>
 
 ```python
 # Plot our images and reconstructions
