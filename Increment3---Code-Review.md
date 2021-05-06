@@ -93,11 +93,13 @@ In an ideal application, we would only be rendering the logarithmic distribution
         if x not in colorset:
             colorset.append(x)
 
-    # count the pixel value combinations
-
     pixrange = len(pix)
+```
+This section loops through the image and creates a list of the RGB values of each pixel. Next we get the pixels that would have been removed with our log distribution and their indices. Finally those pixels are replaced with the color values recorded in our color array list. To convert the RGB values to an integer, this formula is used:
 
+   rgb = 65536 * red + 256 * green + blue
 
+```python
     #print(random.randrange(0,pixrange,1))
     # Loop through columns of warped image
     for i in range(columns - 1):
