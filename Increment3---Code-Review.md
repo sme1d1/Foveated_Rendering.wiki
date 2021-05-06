@@ -67,7 +67,7 @@ The method sparse takes in an image and dist_scale value as inputs. Sparse deter
 
 In an ideal application, we would only be rendering the logarithmic distribution of an image and then process the remaining pixels with an algorithm, ideally resulting in rendering speed increase. That is the whole concept in a nutshell. We weren't able to develop this full system so we do an approximation where instead, we record the colors of our original image and fill the inverse log distribution randomly with those colors. Earlier in development, we were replacing those pixels with white, but the reconstruction used those values and generated images were very light. 
 
-![light_reconstruction](https://github.com/sme1d1/Foveated_Rendering/tree/main/images/light.PNG?raw=true "light_reconstruction")
+![light_reconstruction](https://github.com/sme1d1/Foveated_Rendering/tree/main/images/light.png?raw=true "light_reconstruction")
 
 
 ```python
