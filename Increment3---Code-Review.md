@@ -4,9 +4,28 @@ Initially, Dietrich Kruse focused on the method for creating foveat images and S
 
 Program Code Review:
 
-After our library imports, the program starts with our image dataset creation. 
+After our library imports, the program starts with our image dataset creation. For our project we used the cat directory  of the Kaggle image library: https://www.kaggle.com/andrewmvd/animal-faces . This directory is comprised of 5153 images of cat faces. 
+
 
 ```python
 
+path = './images/cat/'  # location of our image
+rowcol = 64  # pixel dimensions for row and columns of our resized images
+training_data = []  # temp list
+savepath = './imgdb' # save path for .npy file
+'''
+# for generating our dataset
+for img in os.listdir(path):
+    # print(img.title())
+    pic = cv2.imread(os.path.join(path, img))  # read the images in the path
+    #pic = pic[:, :, ::-1]
+    pic = cv2.resize(pic, (rowcol, rowcol))  # resize to square)
+    pic = cv2.cvtColor(pic, cv2.COLOR_BGR2RGB)  # convert images to RGB
+    training_data.append(pic)  # append dataset
+
+np.save(os.path.join(savepath, 'catcolor.npy'), np.array(training_data))  # save as .npy
+
+X = np.load('./imgdb/catcolor.npy')
+print(X.shape)
 ```
 
