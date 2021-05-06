@@ -1,7 +1,9 @@
 For Team Fovea deep learning project, we sought out to create a foveated image approximation and reconstruction method. Originally we explored GANS - Generative Adversarial Networks for our reconstruction but after developing our image foveation method, we pursued image generation through auto encoders. This was primarily because autoencoders allowed a more direct method for inducing our foveated images into the model. 
 
 GAN development - cat generation:
+
 ![gancat1](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/gancat1.png?raw=true "gancat1")
+---
 ![gancat2](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/gancat2.png?raw=true "gancat2")
 
 Initially, Dietrich Kruse focused on the method for creating foveat images and Scott McElfresh focused on image reconstruction. Working through the process, we ended up collaborating on both to overcome challenges we were facing individually. 
@@ -271,13 +273,17 @@ decoded_imgs = decoder.predict(encoded_imgs)
 
 The autoencoder was trained and encoder, decoder, and autoencoder models and weights saved. After training, only the datasets and models need loaded to run predictions and generate images. Originally the model was trained with a batch size of 2048 but after experimentation, ## was chosen for image output.
 
-              128          |             256
-:-------------------------:|:-------------------------:
-![128](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/128.png?raw=true "128")  |  ![256](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/256.png?raw=true "256"))
+Batch size: 128
+![128](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/128.png?raw=true "128")
 
-              512          |             1024
-:-------------------------:|:-------------------------:
-![512](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/512.png?raw=true "512")  |  ![1024](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/1024.png?raw=true "1024"))
+Batch size: 256
+![256](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/256.png?raw=true "256")
+
+Batch size: 512
+![512](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/512.png?raw=true "512")
+
+Batch size: 1024
+![1024](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/1024.png?raw=true "1024")
 
 
 
