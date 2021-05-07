@@ -349,6 +349,8 @@ Batch size: 128 - cat generations
 ![cats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/cats128.png?raw=true "cats")
 
 Final Build Loss Plot:
+
 ![finalbuild_loss](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/finalbuild_loss.png?raw=true "finalbuild_loss")
 
+---
 -- Scott McElfresh 2021 -- 
