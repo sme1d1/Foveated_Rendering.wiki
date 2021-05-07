@@ -48,8 +48,7 @@ Next we define our sparse method that creates our representation of a foveated i
 
 [[https://lh6.googleusercontent.com/ExL8_-Ggbh4k0tPPDmcYOcmV9r6KfXlIApRn_YHkgLAPTkhy2cZBWRdyV5vrUGucAUo92h_LqHGJXoxJwzOIvHwe6xkGctEl_vsY1gIF|alt=transform]]
 
-[[https://lh6.googleusercontent.com/1Oj1HvzZVnNKCtNPUf8htHJRHNEi5NSqyrHjHOuoZjWv8A2B4gjpocyg8rxF6DVYyd649Nj--qY-a0iQi4Yetv7MdEenYBTBQAb5-Zp1|alt=cattran]]
-
+[[https://lh6.googleusercontent.com/1Oj1HvzZVnNKCtNPUf8htHJRHNEi5NSqyrHjHOuoZjWv8A2B4gjpocyg8rxF6DVYyd649Nj--qY-a0iQi4Yetv7MdEenYBTBQAb5-Zp1|alt=transform]]
 
 ```python
 def sparse(img, dist_scale):
