@@ -347,9 +347,6 @@ Batch size: 2048 - cat generations
 
 Batch size: 128 - cat generations
 ![cats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/cats128.png?raw=true "cats")
-![morecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/morecats128.png?raw=true "morecats")
-![morecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/moremorecats128.png?raw=true "moremorecats")
-![evenmorecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/evenmorecats128.png?raw=true "evenmorecats")
 
 Final Build Loss Plot:
 ![finalbuild_loss](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/finalbuild_loss.png?raw=true "finalbuild_loss")
