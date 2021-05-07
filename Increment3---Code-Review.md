@@ -337,11 +337,19 @@ plt.show()
 '''
 ```
 In the end we plot 2 rows of the sparse images and two rows of generated images. To view results on different images with in the dataset, the variable randstate can be changed to change the testing and training sets. 
+---
+Batch size: 2048 - cat generations
 
 ![cats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/cats.png?raw=true "cats")
 ![morecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/morecats.png?raw=true "morecats")
 ![evenmorecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/evenmorecats.png?raw=true "evenmorecats")
 ---
+
+Batch size: 128 - cat generations
+![cats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/cats128.png?raw=true "cats")
+![morecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/morecats128.png?raw=true "morecats")
+![morecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/moremorecats128.png?raw=true "moremorecats")
+![evenmorecats](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/evenmorecats128.png?raw=true "evenmorecats")
 
 Final Build Loss Plot:
 ![finalbuild_loss](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/finalbuild_loss.png?raw=true "finalbuild_loss")
