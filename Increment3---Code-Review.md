@@ -46,8 +46,7 @@ Every image in the cat directory is a read in OpenCV, resized to 64 x 64, and ge
 
 Next we define our sparse method that creates our representation of a foveated image. The we define the fovea as the center of each image, perform a log polar transform on the image, record the inverse exponential distribution of pixels across the log polar transformed image, reverse the log polar transform, and then alter the pixels we recorded.
 
-(https://lh4.googleusercontent.com/Nd1DmOH2mFufR7EByEbaQ3gf_Gjefc_mTry4PfHzfeSjCRWfRynyyk4grpNl0XlmWk4e3t4rBVC9t1fer9kwT7DR_8t_Ddd6Aj1OzjeNT-KSIN2icoe5SehH_7eE0KStnkxFGGXOSvY
-
+[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
 
 ```python
 def sparse(img, dist_scale):
