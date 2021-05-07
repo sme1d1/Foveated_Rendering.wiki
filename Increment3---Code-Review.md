@@ -46,7 +46,7 @@ Every image in the cat directory is a read in OpenCV, resized to 64 x 64, and ge
 
 Next we define our sparse method that creates our representation of a foveated image. The we define the fovea as the center of each image, perform a log polar transform on the image, record the inverse exponential distribution of pixels across the log polar transformed image, reverse the log polar transform, and then alter the pixels we recorded.
 
-![cattran](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/1cattran.png?raw=true "1cattran")
+![1cattran](https://github.com/sme1d1/Foveated_Rendering/blob/main/images/1cattran.png?raw=true "1cattran")
 
 ```python
 def sparse(img, dist_scale):
